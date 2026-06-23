@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Long Kích - Thư Viện Bài Quyền</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Hình nền thiên nhiên (bạn có thể thay đổi link ảnh nếu muốn) */
+            background-image: url('https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?q=80&w=2560&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            /* Hiệu ứng kính mờ giúp nội dung nổi bật trên nền thiên nhiên */
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a5e20; /* Màu xanh lá đậm */
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #4caf50;
+            display: inline-block;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Nút Play giả lập hiển thị khi di chuột qua */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .play-button {
+            opacity: 1;
+        }
+
+        .play-button::after {
+            content: '';
+            border-style: solid;
+            border-width: 15px 0 15px 25px;
+            border-color: transparent transparent transparent #fff;
+            margin-left: 5px;
+        }
+
+        .video-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .video-info h3 {
+            font-size: 1.2rem;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Thanh Long Kích</h1>
+        
+        <div class="video-grid">
+            <div class="video-card">
+                <a href="https://youtu.be/TmmvYfwhWis" target="_blank" title="Xem Phần 1">
+                    <img class="video-thumbnail" src="https://img.youtube.com/vi/TmmvYfwhWis/hqdefault.jpg" alt="Thanh Long Kích - Phần 1">
+                    <div class="play-button"></div>
+                    <div class="video-info">
+                        <h3>Phần 1</h3>
+                    </div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://youtu.be/Ga51B66vnIs" target="_blank" title="Xem Phần 2">
+                    <img class="video-thumbnail" src="https://img.youtube.com/vi/Ga51B66vnIs/hqdefault.jpg" alt="Thanh Long Kích - Phần 2">
+                    <div class="play-button"></div>
+                    <div class="video-info">
+                        <h3>Phần 2</h3>
+                    </div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://youtu.be/0jpIlHiq5wU" target="_blank" title="Xem Phần 3">
+                    <img class="video-thumbnail" src="https://img.youtube.com/vi/0jpIlHiq5wU/hqdefault.jpg" alt="Thanh Long Kích - Phần 3">
+                    <div class="play-button"></div>
+                    <div class="video-info">
+                        <h3>Phần 3</h3>
+                    </div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://youtu.be/XSdmQpW6V2U" target="_blank" title="Xem Phần 4">
+                    <img class="video-thumbnail" src="https://img.youtube.com/vi/XSdmQpW6V2U/hqdefault.jpg" alt="Thanh Long Kích - Phần 4">
+                    <div class="play-button"></div>
+                    <div class="video-info">
+                        <h3>Phần 4</h3>
+                    </div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://youtu.be/3UOoVUF5Jus" target="_blank" title="Xem Phần 5">
+                    <img class="video-thumbnail" src="https://img.youtube.com/vi/3UOoVUF5Jus/hqdefault.jpg" alt="Thanh Long Kích - Phần 5">
+                    <div class="play-button"></div>
+                    <div class="video-info">
+                        <h3>Phần 5</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
