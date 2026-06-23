@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* Hình nền thiên nhiên (bạn có thể thay đổi link ảnh nếu muốn) */
+            /* Hình nền thiên nhiên */
             background-image: url('https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?q=80&w=2560&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
@@ -27,20 +27,20 @@
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1100px;
             width: 100%;
-            /* Hiệu ứng kính mờ giúp nội dung nổi bật trên nền thiên nhiên */
-            background: rgba(255, 255, 255, 0.85);
+            /* Hiệu ứng kính mờ */
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
             border-radius: 20px;
             padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
         }
 
         h1 {
             text-align: center;
-            color: #1a5e20; /* Màu xanh lá đậm */
-            margin-bottom: 30px;
+            color: #1a5e20;
+            margin-bottom: 40px;
             font-size: 2.5rem;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -52,8 +52,9 @@
 
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: stretch;
         }
 
         .video-card {
@@ -62,6 +63,8 @@
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .video-card:hover {
@@ -72,7 +75,13 @@
         .video-card a {
             text-decoration: none;
             color: inherit;
-            display: block;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .video-thumbnail-wrapper {
             position: relative;
         }
 
@@ -83,7 +92,7 @@
             display: block;
         }
 
-        /* Nút Play giả lập hiển thị khi di chuột qua */
+        /* Nút Play giả lập */
         .play-button {
             position: absolute;
             top: 50%;
@@ -113,14 +122,41 @@
         }
 
         .video-info {
-            padding: 15px;
-            text-align: center;
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .video-info h3 {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: #2e7d32;
-            margin-bottom: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        /* Style cho phần lời thiệu */
+        .video-info ul {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .video-info li {
+            font-size: 0.95rem;
+            color: #444;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+            line-height: 1.4;
+        }
+
+        .video-info li:last-child {
+            border-bottom: none;
+        }
+
+        .video-info li strong {
+            color: #1a5e20;
         }
 
         /* Responsive cho điện thoại */
@@ -140,52 +176,92 @@
         <h1>Thanh Long Kích</h1>
         
         <div class="video-grid">
+            <!-- Phần 1 -->
             <div class="video-card">
                 <a href="https://youtu.be/TmmvYfwhWis" target="_blank" title="Xem Phần 1">
-                    <img class="video-thumbnail" src="https://img.youtube.com/vi/TmmvYfwhWis/hqdefault.jpg" alt="Thanh Long Kích - Phần 1">
-                    <div class="play-button"></div>
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://img.youtube.com/vi/TmmvYfwhWis/hqdefault.jpg" alt="Thanh Long Kích - Phần 1">
+                        <div class="play-button"></div>
+                    </div>
                     <div class="video-info">
-                        <h3>Phần 1</h3>
+                        <h3>Đoạn 1 (Phần 1)</h3>
+                        <ul>
+                            <li><strong>1.</strong> Thanh Long khai thế (1-4)</li>
+                            <li><strong>2.</strong> Thanh Long xuất thủy (5-14)</li>
+                            <li><strong>3.</strong> Thanh Long hồi vĩ (15-24)</li>
+                        </ul>
                     </div>
                 </a>
             </div>
 
+            <!-- Phần 2 -->
             <div class="video-card">
                 <a href="https://youtu.be/Ga51B66vnIs" target="_blank" title="Xem Phần 2">
-                    <img class="video-thumbnail" src="https://img.youtube.com/vi/Ga51B66vnIs/hqdefault.jpg" alt="Thanh Long Kích - Phần 2">
-                    <div class="play-button"></div>
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://img.youtube.com/vi/Ga51B66vnIs/hqdefault.jpg" alt="Thanh Long Kích - Phần 2">
+                        <div class="play-button"></div>
+                    </div>
                     <div class="video-info">
-                        <h3>Phần 2</h3>
+                        <h3>Đoạn 2 (Phần 2)</h3>
+                        <ul>
+                            <li><strong>4.</strong> Thanh Long xuyên vân (25-29)</li>
+                            <li><strong>5.</strong> Long hành phong vũ (30-34)</li>
+                            <li><strong>6.</strong> Long vân chuyển bộ (35-41)</li>
+                        </ul>
                     </div>
                 </a>
             </div>
 
+            <!-- Phần 3 -->
             <div class="video-card">
                 <a href="https://youtu.be/0jpIlHiq5wU" target="_blank" title="Xem Phần 3">
-                    <img class="video-thumbnail" src="https://img.youtube.com/vi/0jpIlHiq5wU/hqdefault.jpg" alt="Thanh Long Kích - Phần 3">
-                    <div class="play-button"></div>
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://img.youtube.com/vi/0jpIlHiq5wU/hqdefault.jpg" alt="Thanh Long Kích - Phần 3">
+                        <div class="play-button"></div>
+                    </div>
                     <div class="video-info">
-                        <h3>Phần 3</h3>
+                        <h3>Đoạn 3 (Phần 3)</h3>
+                        <ul>
+                            <li><strong>7.</strong> Long nha phá trận (42-52)</li>
+                            <li><strong>8.</strong> Thanh Long chuyển vân (53-56)</li>
+                            <li><strong>9.</strong> Thanh Long giáng thế (57-59)</li>
+                            <li><strong>10.</strong> Thanh Long hồi đầu (60-67)</li>
+                        </ul>
                     </div>
                 </a>
             </div>
 
+            <!-- Phần 4 -->
             <div class="video-card">
                 <a href="https://youtu.be/XSdmQpW6V2U" target="_blank" title="Xem Phần 4">
-                    <img class="video-thumbnail" src="https://img.youtube.com/vi/XSdmQpW6V2U/hqdefault.jpg" alt="Thanh Long Kích - Phần 4">
-                    <div class="play-button"></div>
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://img.youtube.com/vi/XSdmQpW6V2U/hqdefault.jpg" alt="Thanh Long Kích - Phần 4">
+                        <div class="play-button"></div>
+                    </div>
                     <div class="video-info">
-                        <h3>Phần 4</h3>
+                        <h3>Đoạn 4 (Phần 4)</h3>
+                        <ul>
+                            <li><strong>11.</strong> Thanh Long khai lộ (68-70)</li>
+                            <li><strong>12.</strong> Thanh Long chuyển hải (71-80)</li>
+                            <li><strong>13.</strong> Thanh Long phá nhạc (81-86)</li>
+                        </ul>
                     </div>
                 </a>
             </div>
 
+            <!-- Phần 5 -->
             <div class="video-card">
                 <a href="https://youtu.be/3UOoVUF5Jus" target="_blank" title="Xem Phần 5">
-                    <img class="video-thumbnail" src="https://img.youtube.com/vi/3UOoVUF5Jus/hqdefault.jpg" alt="Thanh Long Kích - Phần 5">
-                    <div class="play-button"></div>
+                    <div class="video-thumbnail-wrapper">
+                        <img class="video-thumbnail" src="https://img.youtube.com/vi/3UOoVUF5Jus/hqdefault.jpg" alt="Thanh Long Kích - Phần 5">
+                        <div class="play-button"></div>
+                    </div>
                     <div class="video-info">
-                        <h3>Phần 5</h3>
+                        <h3>Đoạn 5 (Phần 5)</h3>
+                        <ul>
+                            <li><strong>14.</strong> Thanh Long đảo hải (87-91)</li>
+                            <li><strong>15.</strong> Thanh Long quy nguyên (92-100)</li>
+                        </ul>
                     </div>
                 </a>
             </div>
